@@ -382,6 +382,23 @@ parameters/docs may be deleted or replaced wholesale. Do not add compatibility s
 whose only purpose is to preserve the superseded RVC/predecode/ROB-less/epoch-only
 architecture.
 
+## Local Validation Policy
+
+Owner instruction dated 2026-12-09: UDA core and KLASE32 use local validation
+equivalent to their CI checks. Do not run hosted CI, enable automatic workflows,
+dispatch workflows, or rerun historical CI jobs.
+
+Use the existing rwcworker toolchain and project caches. Keep heavy validation
+serial across UDA core and KLASE32. The build, spec, formatting, complete active
+L1/scenario/assembler test gates below remain required for their existing scope;
+the execution location does not relax any verdict or permit test exclusions.
+
+Record the exact candidate/base, source and tool hashes, actual commands and
+exit codes, complete test counts, failures/skips, raw log locations and
+independent review. A timeout, missing check or partial result is not a pass.
+Reuse completed evidence only when source and conditions are equivalent.
+Preserve unrelated uncommitted work when applying this policy.
+
 ## Build, Test, and Measurement
 
 The primary gate compiles the sibling `../spec-framework` sources, UDA specs,
